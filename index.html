@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>node status</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0d10;color:#cfd8e3;font:14px/1.5 ui-monospace,Consolas,monospace}
+.card{border:1px solid #212a34;border-radius:10px;padding:28px 34px;background:#12161c;min-width:320px}
+h1{margin:0 0 10px;font-size:15px;letter-spacing:.14em;color:#e14b4b}
+.row{display:flex;justify-content:space-between;gap:24px;color:#7c8896;padding:3px 0}
+.row b{color:#cfd8e3;font-weight:500}
+.ok{color:#3fbf7f}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>RELAY NODE</h1>
+  <div class="row">service <b id="state">checking...</b></div>
+  <div class="row">agents <b id="agents">-</b></div>
+</div>
+<script>
+const tick = async () => {
+  try {
+    const r = await fetch("/status");
+    const j = await r.json();
+    const s = document.getElementById("state");
+    s.textContent = "online";
+    s.className = "ok";
+    document.getElementById("agents").textContent = j.agents;
+  } catch {
+    document.getElementById("state").textContent = "unreachable";
+  }
+};
+tick();
+setInterval(tick, 5000);
+</script>
+</body>
+</html>
