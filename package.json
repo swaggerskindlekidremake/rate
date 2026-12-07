@@ -1,0 +1,16 @@
+{
+  "name": "realtime-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal WebSocket message relay for realtime applications",
+  "main": "relay.js",
+  "scripts": {
+    "start": "node relay.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
